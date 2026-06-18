@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --color-bg: #0c0e0d;
+  --color-surface: #131614;
+  --color-surface-2: #1a1e1b;
+  --color-elevated: #20251f;
+  --color-border: #272d28;
+  --color-border-soft: #1e231f;
+  --color-text: #e9ece8;
+  --color-muted: #899189;
+  --color-faint: #5b635c;
+
+  --color-brand: #34d399;
+  --color-brand-strong: #10b981;
+  --color-brand-dim: #14392f;
+
+  --color-clean: #34d399;
+  --color-dirty: #f6b23d;
+  --color-ahead: #5bb1ff;
+  --color-behind: #fb7185;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* atmosphere: a soft emerald glow drifting from the top-left */
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, rgba(52, 211, 153, 0.08), transparent 60%),
+      radial-gradient(700px 500px at 100% 0%, rgba(91, 177, 255, 0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(52, 211, 153, 0.28);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 99px;
+    border: 3px solid var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #36403a;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease both;
+}
+.animate-scale-in {
+  animation: scale-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* tabular figures for ahead/behind counters */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}

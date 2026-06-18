@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.playwright-mcp/
+*.log
+.DS_Store
+
+# config local do Claude Code / harness (não faz parte do app)
+.claude/
+
+# screenshots de verificação
+e2e-*.png
+page-*.png
